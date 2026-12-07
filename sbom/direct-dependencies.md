@@ -8,6 +8,8 @@ file.
 - Direct runtime dependencies: **189**
 - All direct declarations (runtime, dev, build): **222**
 
+- Counts are declarations: one package can be declared by several workspace crates and is counted once per declaration.
+
 ## Rust
 
 | Package | Requirement | Kind | Declared in | Workspace |

@@ -14,7 +14,7 @@ fresh-core = { workspace = true }
 # Window management
 winit = { workspace = true }
 # ratatui backend for wgpu
-ratatui-wgpu = "0.5.0"
+ratatui-wgpu = "0.6.0"
 # TUI framework (core types: Terminal, Frame, Backend)
 ratatui = { version = "0.30.0", default-features = false, features = ["std", "underline-color"] }
 # Event types (KeyEvent, MouseEvent, KeyModifiers, etc.)

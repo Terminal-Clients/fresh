@@ -17,8 +17,6 @@ members = [
     "crates/fresh-js",
     "crates/fresh-quickjs-sys",
     "crates/fresh-js-macros",
-    # Compatibility shim used by the `[patch.crates-io]` entry below.
-    "crates/paste-compat",
 ]
 default-members = [
     "crates/fresh-editor",
@@ -113,7 +111,7 @@ tree-sitter = "0.26.5"
 tree-sitter-highlight = "0.26.3"
 crossterm = "0.29"
 winit = "0.30"
-wgpu = "28.0"
+wgpu = "30.0"
 lsp-types = "0.97"
 ts-rs = { version = "12.0", features = ["serde_json", "no-serde-warnings"] }
 # Add more as needed during refactor
@@ -273,11 +271,3 @@ debug = 1
 strip = false
 lto = false
 codegen-units = 16
-
-# `paste` itself is unmaintained (RUSTSEC-2024-0436). It reaches the graph only
-# through `metal` -> `wgpu-hal`, i.e. the macOS GUI backend, and nothing in
-# this workspace imports it directly. `pastey` is the maintained successor with
-# the same macros; this local shim keeps the `paste` crate name the transitive
-# dependency expects, so no forked dependency source is introduced.
-[patch.crates-io]
-paste = { path = "crates/paste-compat" }

@@ -567,8 +567,26 @@ fn run_pending_jobs_checked(ctx: &fresh_js::Ctx<'_>, context: &str) -> usize {
             }
         }
 
-        if !ctx.execute_pending_job() {
-            break;
+        match ctx.drain_jobs() {
+            Ok(()) => break,
+            Err(err) => {
+                match err.into_value(ctx) {
+                    Ok(value) => {
+                        let msg = value.as_string().map_or_else(|| format!("{:?}", value), |s| s.to_string().unwrap_or_else(|_| format!("{:?}", value)));
+                        tracing::error!("Unhandled JS exception during {}: {}", context, msg);
+                        if should_panic_on_js_errors() {
+                            panic!("Unhandled JS exception during {}: {}", context, msg);
+                        }
+                    }
+                    Err(e) => {
+                        let msg = format_js_error(ctx, e, context);
+                        tracing::error!("Unhandled JS exception during {}: {}", context, msg);
+                        if should_panic_on_js_errors() {
+                            panic!("Unhandled JS exception during {}: {}", context, msg);
+                        }
+                    }
+                }
+            }
         }
         count += 1;
     }

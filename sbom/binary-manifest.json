@@ -1,0 +1,76 @@
+{
+  "bomFormat": "custom",
+  "schema": "fresh-fork-binary-manifest/1",
+  "serialNumber": "urn:uuid:ce4e47ad-427e-5f3c-af6c-1c76954c0782",
+  "metadata": {
+    "generated": "2026-12-25T12:15:48+00:00",
+    "generatedFor": "INFOSEC-30776",
+    "fork": "Terminal-Clients/fresh",
+    "upstream": "sinelaw/fresh"
+  },
+  "component": {
+    "type": "application",
+    "name": "fresh",
+    "version": "0.5.9+INFOSEC-30776",
+    "cpe": null,
+    "purl": null
+  },
+  "commit": "8ea7aae",
+  "upstreamDistinction": {
+    "reason": "Built from the hardened fork, not from an official sinelaw/fresh release (latest upstream v0.5.13).",
+    "versionSuffix": "+INFOSEC-30776",
+    "verificationCommand": "target/release/fresh --version  # -> fresh 0.5.9+INFOSEC-30776",
+    "advisoryExceptions": "none (deny.toml ignore = [])"
+  },
+  "artifact": {
+    "path": "target/release/fresh",
+    "platform": "x86_64-unknown-linux-gnu",
+    "sizeBytes": 47420264,
+    "sha256": "97cd3ca4ea473726632c4a03300617e427e304231406c9bd01f8037b2edc2c5c",
+    "format": "ELF 64-bit executable"
+  },
+  "build": {
+    "command": "cargo build --release --features web --bin fresh",
+    "profile": "release",
+    "features": [
+      "runtime",
+      "web"
+    ],
+    "rustc": "1.100.0",
+    "cargo": "1.100.0"
+  },
+  "localPatches": [
+    {
+      "crate": "syntect",
+      "path": "crates/syntect-compat",
+      "replaces": [
+        "yaml-rust 0.4.5",
+        "bincode 1.3.3"
+      ],
+      "with": [
+        "yaml-rust2 0.13.2",
+        "bitcode 0.6.9"
+      ]
+    },
+    {
+      "crate": "ratatui-wgpu",
+      "path": "crates/ratatui-wgpu-compat",
+      "replaces": [
+        "rustybuzz 0.20.1",
+        "ttf-parser 0.25.1"
+      ],
+      "with": [
+        "harfrust 0.16.2",
+        "skrifa 0.50.0"
+      ]
+    }
+  ],
+  "sbom": {
+    "rustFullGraph": "sbom/cyclonedx-fresh-8ea7aae.json",
+    "desktopNpm": "sbom/cyclonedx-fresh-desktop-8ea7aae.json",
+    "rootNpm": "sbom/cyclonedx-fresh-npm-root-8ea7aae.json",
+    "directDependencies": "sbom/direct-dependencies.md"
+  },
+  "builtAtCommit": "e63256b",
+  "note": "Built at e63256b; 8ea7aae differs only by bun.lock (@vue 3.5.46 sync), Rust sources and Cargo.lock are identical."
+}

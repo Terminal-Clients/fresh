@@ -4,27 +4,27 @@ Software bill of materials for the fork `Terminal-Clients/fresh`, generated for 
 (information-security request of 2026-12-04: describe where the software is used and provide manifests that a
 scanner can read).
 
-Commit: `836272c`.
+Commit: `8ea7aae`. Binary version: `fresh 0.5.9+INFOSEC-30776` (see `binary-manifest.json`).
 
 | File | Contents |
 |---|---|
-| `sbom/cyclonedx-fresh-836272c.json` | 898 components |
-| `sbom/cyclonedx-fresh-desktop-836272c.json` | 223 components |
-| `sbom/cyclonedx-fresh-npm-root-836272c.json` | 183 components |
-
-`direct-dependencies.md` lists the direct declarations (runtime, dev, build) from `Cargo.toml` / `package.json`
-at the same commit - the security report was about **direct** dependencies, and an SBOM alone mixes them with
-transitive ones.
+| `sbom/cyclonedx-fresh-8ea7aae.json` | 987 components (full repository graph: Rust workspace, npm, fixtures) |
+| `sbom/cyclonedx-fresh-desktop-8ea7aae.json` | 216 unique components (`desktop/package-lock.json`) |
+| `sbom/cyclonedx-fresh-npm-root-8ea7aae.json` | 183 unique components (`package-lock.json`) |
+| `sbom/binary-manifest.json` | Hardened fork binary identity, build command and SHA-256 |
+| `sbom/direct-dependencies.md` | 188 direct runtime declarations, 221 total (runtime, dev, build) |
 
 ## Reproduce
 
 ```sh
-syft dir:. -o cyclonedx-json@1.6=sbom/cyclonedx-fresh-836272c.json \
-  --source-name fresh --source-version 836272c \
-  --exclude './.git/**' --exclude './target/**' --exclude './node_modules/**' --exclude './sbom/**'
+SYFT_CHECK_FOR_APP_UPDATE=false syft dir:. \
+  -o cyclonedx-json@1.6=sbom/cyclonedx-fresh-8ea7aae.json \
+  --source-name fresh --source-version 8ea7aae \
+  --exclude './.git/**' --exclude './target/**' --exclude './node_modules/**' \
+  --exclude './sbom/**' --exclude './tmp-build/**'
 ```
 
-Versions: syft 1.57.2, CycloneDX 1.6 JSON. Every file validates against
+Versions: syft 1.57.2, CycloneDX 1.6 JSON. All three CycloneDX files validate against
 `bom-1.6.schema.json` with 0 errors (python-jsonschema 4.26.0).
 
 ## Why a scanner may fail on this repository
@@ -36,8 +36,8 @@ parse all of them:
 - `package-lock.json` at the root and in `desktop/` (npm lockfileVersion 3) - docs tooling and the Electron
   desktop app;
 - `bun.lock` (Bun's own text format) - Bun is used for the documentation site;
-- `crates/fresh-editor/tests/fixtures/syntax_highlighting/Pipfile.lock` and `.../yarn.lock` - **test fixtures** for
-  the syntax highlighter, not dependencies of the product.
+- `crates/fresh-editor/tests/fixtures/syntax_highlighting/Pipfile.lock`, `.../yarn.lock`, `.../go.mod` -
+  **test fixtures** for the syntax highlighter, not dependencies of the product.
 
 A tool that does not support `Cargo.lock` v4, the Bun format, or that chokes on the fixture lockfiles reports a
 parse error for the repository as a whole.
@@ -45,35 +45,31 @@ parse error for the repository as a whole.
 Recommendation for the information-security scanner: scan the CycloneDX file (or `direct-dependencies.md` for the
 direct set) instead of walking the repository for lockfiles.
 
-## Current findings (OSV database, 2026-12-07)
+## Current findings (2026-12-25)
 
-`osv-scanner` 2.7.1 parses the lockfiles of this repository without errors and reports **44** advisories in the
-following packages:
+- `osv-scanner` 2.7.1 on `.`: **No issues found** (0 advisories across `Cargo.lock`, `package-lock.json`, `bun.lock`).
+- `npm audit` in `/` and in `desktop/`: **0 vulnerabilities**.
+- `cargo deny` advisory exceptions (`deny.toml`): `ignore = []` — no silenced findings.
 
-| Package | Version | Advisories | Manifest |
-|---|---|---|---|
-| `tar` | `7.5.22` | 21 | `fresh/desktop/package-lock.json` |
-| `requests` | `2.31.0` | 6 | `fresh/crates/fresh-editor/tests/fixtures/syntax_highlighting/Pipfile.lock` |
-| `cross-spawn` | `7.0.6` | 3 | `fresh/desktop/package-lock.json` |
-| `lodash` | `4.17.21` | 2 | `fresh/crates/fresh-editor/tests/fixtures/syntax_highlighting/yarn.lock` |
-| `minimatch` | `11.0.1` | 2 | `fresh/desktop/package-lock.json` |
-| `@vue/server-renderer` | `3.5.26` | 1 | `fresh/bun.lock` |
-| `bincode` | `1.3.3` | 1 | `fresh/Cargo.lock` |
-| `chrono` | `0.4.44` | 1 | `fresh/Cargo.lock` |
-| `glob` | `7.2.3` | 1 | `fresh/desktop/package-lock.json` |
-| `paste` | `1.0.15` | 1 | `fresh/Cargo.lock` |
-| `rustybuzz` | `0.20.1` | 1 | `fresh/Cargo.lock` |
-| `ttf-parser` | `0.25.1` | 1 | `fresh/Cargo.lock` |
-| `vite` | `6.4.4` | 1 | `fresh/bun.lock` |
-| `vite` | `6.4.4` | 1 | `fresh/package-lock.json` |
-| `yaml-rust` | `0.4.5` | 1 | `fresh/Cargo.lock` |
+### Local dependency patches
 
-Dev-only and test-fixture manifests are marked by their path; they are not part of the shipped artifact.
+Two unmaintained transitive crates were replaced with maintained local forks via `[patch.crates-io]` in the root
+`Cargo.toml`. They are part of this fork's source tree and appear in the SBOM under their original crate names:
 
-Two entries need a note for the security review:
+| Original crate | Local fork | Replacement |
+|---|---|---|
+| `syntect 5.3.0` | `crates/syntect-compat` | `yaml-rust` → `yaml-rust2 0.13.2`, `bincode` → `bitcode 0.6.9` (bundled assets re-encoded) |
+| `ratatui-wgpu 0.6.0` | `crates/ratatui-wgpu-compat` | `rustybuzz`/`ttf-parser` → `harfrust 0.16.2` + `skrifa 0.50.0` |
 
-- `paste 1.0.15` is **not** the upstream crate. `[patch.crates-io]` in `Cargo.toml` maps `paste` to the local shim
-  `crates/paste-compat`, which wraps `pastey 0.2.3`; the lockfile keeps the old name and version so the dependents
-  do not change.
-- `tar`, `cross-spawn`, `minimatch` and `glob` come from `desktop/package-lock.json` (electron-builder and the
-  Electron packaging toolchain). They run at build time and are not part of the shipped application.
+## Fork binary vs. official release
+
+Official releases are published from `sinelaw/fresh` (latest `v0.5.13`), not from this fork. The binary built here
+from `Terminal-Clients/fresh` is marked with the semver build metadata `+INFOSEC-30776` so it cannot be confused
+with an upstream binary:
+
+```sh
+cargo build --release --features web --bin fresh
+target/release/fresh --version   # fresh 0.5.9+INFOSEC-30776
+```
+
+Its SHA-256, commit, build flags and SBOM references are recorded in `sbom/binary-manifest.json`.

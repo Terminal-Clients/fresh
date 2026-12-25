@@ -4,9 +4,9 @@ Generated for issue `INFOSEC-30776` (information-security request of 2026-12-04:
 manifests for the fork). Transitive dependencies are not listed here - see the CycloneDX SBOM next to this
 file.
 
-- Commit: `836272c`
-- Direct runtime dependencies: **189**
-- All direct declarations (runtime, dev, build): **222**
+- Commit: `8ea7aae`
+- Direct runtime dependencies: **188**
+- All direct declarations (runtime, dev, build): **221**
 
 - Counts are declarations: one package can be declared by several workspace crates and is counted once per declaration.
 
@@ -27,7 +27,7 @@ file.
 | `proptest` | `1.9` | dev | `fresh-core` |  |
 | `anyhow` | `1.0.100` | runtime | `fresh-editor-core` | yes |
 | `chardetng` | `0.1` | runtime | `fresh-editor-core` |  |
-| `chrono` | `0.4.44` | runtime | `fresh-editor-core` |  |
+| `jiff` | `1.1.1` | runtime | `fresh-editor-core` |  |
 | `crossterm` | `0.29.0` | runtime | `fresh-editor-core` |  |
 | `dirs` | `6.0` | runtime | `fresh-editor-core` |  |
 | `encoding_rs` | `0.8` | runtime | `fresh-editor-core` |  |
@@ -65,7 +65,7 @@ file.
 | `async-trait` | `0.1` | runtime | `fresh-editor` |  |
 | `base64` | `0.22` | runtime | `fresh-editor` |  |
 | `chardetng` | `0.1` | runtime | `fresh-editor` |  |
-| `chrono` | `0.4.44` | runtime | `fresh-editor` |  |
+| `jiff` | `1.1.1` | runtime | `fresh-editor` |  |
 | `clap` | `4.5` | runtime | `fresh-editor` |  |
 | `crossterm` | `0.29.0` | runtime | `fresh-editor` |  |
 | `dirs` | `6.0` | runtime | `fresh-editor` |  |
@@ -105,7 +105,7 @@ file.
 | `tokio` | `1.51.6` | runtime | `fresh-editor` |  |
 | `tracing` | `0.1` | runtime | `fresh-editor` | yes |
 | `tracing-subscriber` | `0.3.20` | runtime | `fresh-editor` |  |
-| `trash` | `5.2.5` | runtime | `fresh-editor` |  |
+| `trash` | `5.4.2` | runtime | `fresh-editor` |  |
 | `unicode-segmentation` | `1.12` | runtime | `fresh-editor` |  |
 | `unicode-width` | `0.2` | runtime | `fresh-editor` |  |
 | `ureq` | `3.1.4` | runtime | `fresh-editor` |  |
@@ -132,7 +132,7 @@ file.
 | `objc2-foundation` | `0.2` | runtime | `fresh-gui` |  |
 | `png` | `0.18` | runtime | `fresh-gui` |  |
 | `ratatui` | `0.30.0` | runtime | `fresh-gui` |  |
-| `ratatui-wgpu` | `0.5.0` | runtime | `fresh-gui` |  |
+| `ratatui-wgpu` | `0.6.0` | runtime | `fresh-gui` |  |
 | `serde_json` | `1.0` | runtime | `fresh-gui` | yes |
 | `tokio` | `1.51.6` | runtime | `fresh-gui` |  |
 | `tracing` | `0.1` | runtime | `fresh-gui` | yes |
@@ -151,8 +151,8 @@ file.
 | `syn` | `2.0` | runtime | `fresh-js-macros` |  |
 | `fresh-js-macros` | `0.5.9` | runtime | `fresh-js` | yes |
 | `fresh-quickjs-sys` | `0.5.9` | runtime | `fresh-js` | yes |
-| `rquickjs` | `0.11` | runtime | `fresh-js` | yes |
-| `rquickjs-serde` | `0.5` | runtime | `fresh-js` | yes |
+| `rquickjs` | `0.15` | runtime | `fresh-js` | yes |
+| `rquickjs-serde` | `0.9` | runtime | `fresh-js` | yes |
 | `serde` | `1.0` | runtime | `fresh-js` | yes |
 | `serde_json` | `1.0` | runtime | `fresh-js` | yes |
 | `serde` | `1.0` | dev | `fresh-js` | yes |
@@ -190,7 +190,7 @@ file.
 | `oxc_diagnostics` | `0.128.0` | runtime | `fresh-plugin-runtime` | yes |
 | `oxc_parser` | `0.128.0` | runtime | `fresh-plugin-runtime` | yes |
 | `oxc_span` | `0.128.0` | runtime | `fresh-plugin-runtime` | yes |
-| `rquickjs` | `0.11` | runtime | `fresh-plugin-runtime` | yes |
+| `rquickjs` | `0.15` | runtime | `fresh-plugin-runtime` | yes |
 | `serde` | `1.0` | runtime | `fresh-plugin-runtime` | yes |
 | `serde_json` | `1.0` | runtime | `fresh-plugin-runtime` | yes |
 | `tokio` | `1.51.6` | runtime | `fresh-plugin-runtime` | yes |
@@ -220,8 +220,7 @@ file.
 | `crossterm` | `0.29` | runtime | `fresh-winterm` | yes |
 | `tracing` | `0.1` | runtime | `fresh-winterm` | yes |
 | `windows-sys` | `0.61` | runtime | `fresh-winterm` |  |
-| `pastey` | `0.2.3` | runtime | `paste` |  |
-| `rquickjs` | `=0.11.0` | runtime | `compat-ng` |  |
+| `rquickjs` | `0.15.0` | runtime | `compat-ng` |  |
 | `serde_json` | `1.0` | runtime | `compat-ng` | yes |
 | `bindgen` | `0.72` | build | `fresh-quickjs-sys` |  |
 | `cc` | `1.2` | build | `fresh-quickjs-sys` |  |

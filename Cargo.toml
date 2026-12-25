@@ -271,3 +271,8 @@ debug = 1
 strip = false
 lto = false
 codegen-units = 16
+
+# Maintained local fork of syntect 5.3: replaces unmaintained yaml-rust and
+# bincode with yaml-rust2 and bitcode. Assets are re-encoded accordingly.
+[patch.crates-io]
+syntect = { path = "crates/syntect-compat" }

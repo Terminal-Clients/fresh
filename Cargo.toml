@@ -276,3 +276,6 @@ codegen-units = 16
 # bincode with yaml-rust2 and bitcode. Assets are re-encoded accordingly.
 [patch.crates-io]
 syntect = { path = "crates/syntect-compat" }
+# Maintained local fork of ratatui-wgpu 0.6.0: replaces rustybuzz/ttf-parser
+# (which pulls ttf-parser 0.25.1) with harfrust + skrifa.
+ratatui-wgpu = { path = "crates/ratatui-wgpu-compat" }

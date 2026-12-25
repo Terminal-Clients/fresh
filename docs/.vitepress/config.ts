@@ -27,6 +27,14 @@ export default defineConfig({
   lastUpdated: true,
   appearance: "force-dark",
 
+  vite: {
+    build: {
+      // esbuild 0.28+ no longer lowers destructuring for the legacy
+      // 'modules' browser baseline; modern browsers support it natively.
+      target: "es2022",
+    },
+  },
+
   buildEnd: genFeed,
 
   themeConfig: {

@@ -698,6 +698,14 @@ pub fn format_size(size: u64) -> String {
     }
 }
 
+/// Format a `SystemTime` as a local calendar date (`YYYY-MM-DD`).
+fn local_date_string(time: SystemTime) -> String {
+    let ts = jiff::Timestamp::try_from(time).unwrap_or_else(|_| jiff::Timestamp::now());
+    ts.to_zoned_datetime(jiff::tz::TimeZone::system())
+        .strftime("%Y-%m-%d")
+        .to_string()
+}
+
 /// Format timestamp in relative or absolute form
 pub fn format_modified(time: SystemTime) -> String {
     let now = SystemTime::now();
@@ -714,14 +722,12 @@ pub fn format_modified(time: SystemTime) -> String {
                 format!("{} days ago", secs / 86400)
             } else {
                 // Format as date
-                let datetime: chrono::DateTime<chrono::Local> = time.into();
-                datetime.format("%Y-%m-%d").to_string()
+                local_date_string(time)
             }
         }
         Err(_) => {
             // Time is in the future
-            let datetime: chrono::DateTime<chrono::Local> = time.into();
-            datetime.format("%Y-%m-%d").to_string()
+            local_date_string(time)
         }
     }
 }

@@ -866,7 +866,7 @@ impl EventLog {
 
         // Write header
         writeln!(file, "# Event Log Stream")?;
-        writeln!(file, "# Started at: {}", chrono::Local::now())?;
+        writeln!(file, "# Started at: {}", jiff::ZonedDateTime::now())?;
         writeln!(file, "# Format: JSON Lines (one event per line)")?;
         writeln!(file, "#")?;
 
@@ -888,7 +888,7 @@ impl EventLog {
 
             let render_info = serde_json::json!({
                 "type": "render",
-                "timestamp": chrono::Local::now().to_rfc3339(),
+                "timestamp": jiff::ZonedDateTime::now().strftime("%Y-%m-%dT%H:%M:%S%:z").to_string(),
                 "cursor_position": cursor_pos,
                 "screen_cursor": {"x": screen_cursor_x, "y": screen_cursor_y},
                 "buffer_length": buffer_len,
@@ -911,7 +911,7 @@ impl EventLog {
 
             let keystroke_info = serde_json::json!({
                 "type": "keystroke",
-                "timestamp": chrono::Local::now().to_rfc3339(),
+                "timestamp": jiff::ZonedDateTime::now().strftime("%Y-%m-%dT%H:%M:%S%:z").to_string(),
                 "key": key_code,
                 "modifiers": modifiers,
             });
@@ -956,7 +956,7 @@ impl EventLog {
 
             let stream_entry = serde_json::json!({
                 "index": self.entries.len(),
-                "timestamp": chrono::Local::now().to_rfc3339(),
+                "timestamp": jiff::ZonedDateTime::now().strftime("%Y-%m-%dT%H:%M:%S%:z").to_string(),
                 "event": event,
             });
 

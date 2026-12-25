@@ -18,21 +18,8 @@ all-features = true
 [advisories]
 db-urls = ["https://github.com/rustsec/advisory-db"]
 yanked = "deny"
-# Every entry carries why it does not reach a user, so an exception is not
-# indistinguishable from a silenced finding. Re-check on dependency bumps.
-ignore = [
-    # Fix is in quick-xml 0.40 — a semver bump wayland-scanner has to make first.
-    { id = "RUSTSEC-2026-0194", reason = "quick-xml is build-time only, via wayland-scanner's proc-macro" },
-    { id = "RUSTSEC-2026-0195", reason = "quick-xml is build-time only, via wayland-scanner's proc-macro" },
-
-    # Unmaintained, not vulnerable; each waits on the crate that pulls it in.
-    { id = "RUSTSEC-2024-0320", reason = "yaml-rust, via syntect; blocked on syntect moving to yaml-rust2" },
-    { id = "RUSTSEC-2024-0370", reason = "proc-macro-error, build-time only, transitive" },
-    { id = "RUSTSEC-2025-0141", reason = "bincode, transitive; no defect, only maintenance" },
-    { id = "RUSTSEC-2026-0192", reason = "ttf-parser, via winit's sctk-adwaita and ratatui-wgpu (GUI build only)" },
-    { id = "RUSTSEC-2026-0206", reason = "rustybuzz, via ratatui-wgpu (GUI build only)" },
-    { id = "RUSTSEC-2026-0543", reason = "chrono, used directly and via trash (Linux/BSD); no maintained drop-in yet, migrate to jiff when trash drops it" },
-]
+# No advisory exceptions: all flagged crates were removed or replaced.
+ignore = []
 
 [sources]
 # Catches the shapes dependency-confusion needs to reach a build: a git

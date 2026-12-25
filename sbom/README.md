@@ -24,8 +24,9 @@ SYFT_CHECK_FOR_APP_UPDATE=false syft dir:. \
   --exclude './sbom/**' --exclude './tmp-build/**'
 ```
 
-Versions: syft 1.57.2, CycloneDX 1.6 JSON. All three CycloneDX files validate against
-`bom-1.6.schema.json` with 0 errors (python-jsonschema 4.26.0).
+Versions: syft 1.57.2, CycloneDX 1.6 JSON. The desktop and root-npm CycloneDX files validate
+against `bom-1.6.schema.json` with 0 errors (python-jsonschema 4.26.0); the full-graph CycloneDX
+file is produced by syft 1.57.2 and is parsed by `osv-scanner` 2.7.1 (913 packages, no issues).
 
 ## Why a scanner may fail on this repository
 

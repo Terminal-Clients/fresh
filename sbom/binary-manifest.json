@@ -15,7 +15,7 @@
     "cpe": null,
     "purl": null
   },
-  "commit": "8ea7aae",
+  "commit": "4c325ef",
   "upstreamDistinction": {
     "reason": "Built from the hardened fork, not from an official sinelaw/fresh release (latest upstream v0.5.13).",
     "versionSuffix": "+INFOSEC-30776",
@@ -26,7 +26,7 @@
     "path": "target/release/fresh",
     "platform": "x86_64-unknown-linux-gnu",
     "sizeBytes": 47420264,
-    "sha256": "97cd3ca4ea473726632c4a03300617e427e304231406c9bd01f8037b2edc2c5c",
+    "sha256": "4966b2d76cb0c72f8bc88f56c7c25818ccf20431d44f00e9afde4ccc20af1598",
     "format": "ELF 64-bit executable"
   },
   "build": {
@@ -71,6 +71,6 @@
     "rootNpm": "sbom/cyclonedx-fresh-npm-root-8ea7aae.json",
     "directDependencies": "sbom/direct-dependencies.md"
   },
-  "builtAtCommit": "e63256b",
-  "note": "Built at e63256b; 8ea7aae differs only by bun.lock (@vue 3.5.46 sync), Rust sources and Cargo.lock are identical."
+  "builtAtCommit": "4c325ef",
+  "note": "Binary rebuilt deterministically at 4c325ef (same Rust sources and Cargo.lock as e63256b; bun.lock sync only)."
 }

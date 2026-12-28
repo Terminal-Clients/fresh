@@ -24,7 +24,7 @@
   },
   "overrides": {
     "@electron/get": "5.1.0",
-    "plist": "5.0.1",
+    "plist": "5.2.2",
     "minimatch@9.0.9": "11.0.23",
     "minimatch@10.2.6": "11.0.23",
     "undici": "7.30.4",

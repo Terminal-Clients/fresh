@@ -4,13 +4,15 @@ Software bill of materials for the fork `Terminal-Clients/fresh`, generated for 
 (information-security request of 2026-12-04: describe where the software is used and provide manifests that a
 scanner can read).
 
-Commit: `8ea7aae`. Binary version: `fresh 0.5.9+INFOSEC-30776` (see `binary-manifest.json`).
+Commit: `3479a01`. Binary version: `fresh 0.5.9+INFOSEC-30776` (see `binary-manifest.json`).
+Re-check 2026-12-28: removed `crates/syntect-compat/Cargo.toml.orig` (false `regex@1.0` / CVE-2022-24713)
+and updated `plist` to `5.2.2` (CVE-2026-148718, fixed in >= 5.1.2).
 
 | File | Contents |
 |---|---|
-| `sbom/cyclonedx-fresh-8ea7aae.json` | 987 components (full repository graph: Rust workspace, npm, fixtures) |
-| `sbom/cyclonedx-fresh-desktop-8ea7aae.json` | 216 unique components (`desktop/package-lock.json`) |
-| `sbom/cyclonedx-fresh-npm-root-8ea7aae.json` | 183 unique components (`package-lock.json`) |
+| `sbom/cyclonedx-fresh-3479a01.json` | 987 components (full repository graph: Rust workspace, npm, fixtures) |
+| `sbom/cyclonedx-fresh-desktop-3479a01.json` | 216 unique components (`desktop/package-lock.json`) |
+| `sbom/cyclonedx-fresh-npm-root-3479a01.json` | 183 unique components (`package-lock.json`) |
 | `sbom/binary-manifest.json` | Hardened fork binary identity, build command and SHA-256 |
 | `sbom/direct-dependencies.md` | 188 direct runtime declarations, 221 total (runtime, dev, build) |
 
@@ -18,7 +20,7 @@ Commit: `8ea7aae`. Binary version: `fresh 0.5.9+INFOSEC-30776` (see `binary-mani
 
 ```sh
 SYFT_CHECK_FOR_APP_UPDATE=false syft dir:. \
-  -o cyclonedx-json@1.6=sbom/cyclonedx-fresh-8ea7aae.json \
+  -o cyclonedx-json@1.6=sbom/cyclonedx-fresh-3479a01.json \
   --source-name fresh --source-version 8ea7aae \
   --exclude './.git/**' --exclude './target/**' --exclude './node_modules/**' \
   --exclude './sbom/**' --exclude './tmp-build/**'

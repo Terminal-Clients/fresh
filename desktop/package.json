@@ -18,15 +18,14 @@
     "test:e2e": "node test/e2e.mjs"
   },
   "devDependencies": {
-    "electron": "44.9.1",
-    "electron-builder": "26.15.3",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
     "playwright-core": "1.61.1"
   },
   "overrides": {
     "@electron/get": "5.1.0",
     "plist": "5.2.2",
-    "minimatch@9.0.9": "11.0.23",
-    "minimatch@10.2.6": "11.0.23",
+    "minimatch": "11.0.23",
     "undici": "7.30.4",
     "tar": "8.0.2",
     "cross-spawn": "7.1.1",
@@ -35,7 +34,9 @@
     "semver@5.7.2": "5.7.3",
     "semver@7.7.4": "7.8.6",
     "semver@7.8.5": "7.8.6",
-    "simple-update-notifier": { "semver": "7.8.6" }
+    "simple-update-notifier": {
+      "semver": "7.8.6"
+    }
   },
   "repository": "https://github.com/sinelaw/fresh"
 }

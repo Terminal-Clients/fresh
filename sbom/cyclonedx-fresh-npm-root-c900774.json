@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:2d32570f-5890-526d-901d-e4be853ebddb",
+  "serialNumber": "urn:uuid:94decdd7-349a-5a55-91a1-e1fc9288ef9d",
   "version": 1,
   "metadata": {
     "tools": {
@@ -16,8 +16,8 @@
     "component": {
       "type": "application",
       "name": "fresh",
-      "version": "3479a01",
-      "purl": "pkg:npm/fresh@3479a01"
+      "version": "c900774",
+      "purl": "pkg:npm/fresh@c900774"
     }
   },
   "components": [

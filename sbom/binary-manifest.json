@@ -15,7 +15,7 @@
     "cpe": null,
     "purl": null
   },
-  "commit": "3479a01",
+  "commit": "c900774",
   "upstreamDistinction": {
     "reason": "Built from the hardened fork, not from an official sinelaw/fresh release (latest upstream v0.5.13).",
     "versionSuffix": "+INFOSEC-30776",
@@ -25,8 +25,8 @@
   "artifact": {
     "path": "target/release/fresh",
     "platform": "x86_64-unknown-linux-gnu",
-    "sizeBytes": 47420264,
-    "sha256": "4966b2d76cb0c72f8bc88f56c7c25818ccf20431d44f00e9afde4ccc20af1598",
+    "sizeBytes": 47465312,
+    "sha256": "7bf74050f685fa5da37833a8f6dcd9b952acdd37c7635dd2ef7e17e60b335f1f",
     "format": "ELF 64-bit executable"
   },
   "build": {
@@ -66,11 +66,11 @@
     }
   ],
   "sbom": {
-    "rustFullGraph": "sbom/cyclonedx-fresh-3479a01.json",
-    "desktopNpm": "sbom/cyclonedx-fresh-desktop-3479a01.json",
-    "rootNpm": "sbom/cyclonedx-fresh-npm-root-3479a01.json",
+    "rustFullGraph": "sbom/cyclonedx-fresh-c900774.json",
+    "desktopNpm": "sbom/cyclonedx-fresh-desktop-c900774.json",
+    "rootNpm": "sbom/cyclonedx-fresh-npm-root-c900774.json",
     "directDependencies": "sbom/direct-dependencies.md"
   },
-  "builtAtCommit": "eeecd4b",
-  "note": "Binary built deterministically at eeecd4b; 3479a01 changes only desktop/package-lock.json (plist 5.2.2) and removes Cargo.toml.orig (false regex@1.0). Rust sources and Cargo.lock are unchanged."
+  "builtAtCommit": "c900774",
+  "note": "Binary rebuilt at c900774 after zip 9.10.1 / electron 45.8.2 dependency updates."
 }
